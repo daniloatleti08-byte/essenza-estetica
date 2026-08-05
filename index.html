@@ -109,7 +109,17 @@
   .vbd-estetica .vbd-btn--primary:hover { background: var(--vbd-rose-dark); }
   .vbd-estetica .vbd-btn--light { background: var(--vbd-white); color: var(--vbd-ink); }
   .vbd-estetica .vbd-btn--line { border-color: rgba(255,255,255,.6); color: var(--vbd-white); }
-  .vbd-estetica .vbd-btn__arrow { font-size: 20px; font-weight: 400; line-height: 0; }
+  .vbd-estetica .vbd-btn__arrow {
+    -webkit-clip-path: polygon(38% 8%, 92% 8%, 92% 62%, 78% 62%, 78% 32%, 24% 86%, 14% 76%, 68% 22%, 38% 22%);
+    background: currentColor;
+    clip-path: polygon(38% 8%, 92% 8%, 92% 62%, 78% 62%, 78% 32%, 24% 86%, 14% 76%, 68% 22%, 38% 22%);
+    display: inline-block;
+    flex: 0 0 16px;
+    font-size: 0;
+    height: 16px;
+    line-height: 0;
+    width: 16px;
+  }
 
   .vbd-estetica .vbd-header {
     color: var(--vbd-white);
@@ -320,7 +330,16 @@
     right: 22px;
     z-index: 40;
   }
-  .vbd-estetica .vbd-whatsapp::before { align-items: center; border: 1px solid rgba(255,255,255,.5); border-radius: 50%; content: "↗"; display: flex; height: 27px; justify-content: center; width: 27px; }
+  .vbd-estetica .vbd-whatsapp::before {
+    -webkit-clip-path: polygon(38% 8%, 92% 8%, 92% 62%, 78% 62%, 78% 32%, 24% 86%, 14% 76%, 68% 22%, 38% 22%);
+    background: currentColor;
+    clip-path: polygon(38% 8%, 92% 8%, 92% 62%, 78% 62%, 78% 32%, 24% 86%, 14% 76%, 68% 22%, 38% 22%);
+    content: "";
+    display: block;
+    flex: 0 0 18px;
+    height: 18px;
+    width: 18px;
+  }
 
   .vbd-estetica .vbd-lightbox { align-items: center; background: rgba(20,14,16,.92); display: none; inset: 0; justify-content: center; padding: 24px; position: fixed; z-index: 100; }
   .vbd-estetica .vbd-lightbox.is-open { display: flex; }
@@ -380,7 +399,7 @@
     .vbd-estetica .vbd-contact-card__item--full { grid-column: auto; }
     .vbd-estetica .vbd-footer__row { align-items: flex-start; flex-direction: column; gap: 10px; }
     .vbd-estetica .vbd-whatsapp { bottom: 14px; font-size: 0; height: 55px; padding: 0; right: 14px; width: 55px; }
-    .vbd-estetica .vbd-whatsapp::before { border: 0; font-size: 18px; }
+    .vbd-estetica .vbd-whatsapp::before { height: 20px; width: 20px; }
   }
 
   @media (max-width: 390px) {
