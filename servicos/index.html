@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#8e4f5b">
+<meta name="description" content="Conheça os serviços e valores da Essenza Estética e agende seu atendimento pelo WhatsApp.">
+<title>Serviços e valores | Essenza Estética</title>
+
+<!--
+  VITRINE BELEZA DIGITAL — TEMPLATE ESSENZA ESTÉTICA
+  PÁGINA: SERVIÇOS E VALORES
+  VERSÃO: site estático para GitHub e Vercel
+  PERSONALIZAÇÃO RÁPIDA: procure por "CONFIGURAÇÃO RÁPIDA" no final do arquivo.
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: #fcf4f1; }
+  .vbd-estetica-services {
+    --vbd-bg:#fcf4f1; --vbd-surface:#f7eae6; --vbd-rose:#b96f7c; --vbd-rose-dark:#8e4f5b;
+    --vbd-ink:#2b2225; --vbd-text:#4a393d; --vbd-warm:#d4a08a; --vbd-white:#fff;
+    --vbd-line:rgba(43,34,37,.13); --vbd-shadow:0 24px 70px rgba(78,45,53,.13);
+    --vbd-serif:"Cormorant Garamond",Georgia,serif; --vbd-sans:"DM Sans",Arial,sans-serif;
+    background:var(--vbd-bg); color:var(--vbd-text); font-family:var(--vbd-sans); font-size:16px; line-height:1.65; overflow:hidden; position:relative;
+  }
+  .vbd-estetica-services,.vbd-estetica-services *{box-sizing:border-box}
+  .vbd-estetica-services h1,.vbd-estetica-services h2,.vbd-estetica-services h3,.vbd-estetica-services p{margin:0}
+  .vbd-estetica-services a{color:inherit;text-decoration:none}
+  .vbd-estetica-services img{display:block;max-width:100%}
+  .vbd-estetica-services button{font:inherit}
+  .vbd-estetica-services .vbd-container{margin-inline:auto;width:min(1180px,calc(100% - 48px))}
+  .vbd-estetica-services .vbd-kicker{align-items:center;color:var(--vbd-rose-dark);display:inline-flex;font-size:11px;font-weight:700;gap:10px;letter-spacing:.19em;text-transform:uppercase}
+  .vbd-estetica-services .vbd-kicker:before{background:currentColor;content:"";height:1px;width:28px}
+  .vbd-estetica-services .vbd-title{color:var(--vbd-ink);font-family:var(--vbd-serif);font-size:clamp(42px,5vw,68px);font-weight:500;letter-spacing:-.035em;line-height:.98;margin-top:15px}
+  .vbd-estetica-services .vbd-btn{align-items:center;border:1px solid transparent;border-radius:999px;cursor:pointer;display:inline-flex;font-size:12px;font-weight:700;gap:10px;justify-content:center;letter-spacing:.055em;min-height:52px;padding:0 23px;text-transform:uppercase;transition:.25s ease}
+  .vbd-estetica-services .vbd-btn:hover{transform:translateY(-2px)}
+  .vbd-estetica-services .vbd-btn:focus-visible,.vbd-estetica-services a:focus-visible,.vbd-estetica-services button:focus-visible{outline:3px solid rgba(185,111,124,.5);outline-offset:4px}
+  .vbd-estetica-services .vbd-btn--primary{background:var(--vbd-rose);box-shadow:0 15px 35px rgba(142,79,91,.24);color:white}
+  .vbd-estetica-services .vbd-btn--primary:hover{background:var(--vbd-rose-dark)}
+  .vbd-estetica-services .vbd-btn--line{border-color:var(--vbd-line);color:var(--vbd-ink)}
+  .vbd-estetica-services .vbd-header{background:rgba(252,244,241,.95);box-shadow:0 12px 40px rgba(43,34,37,.07);left:0;padding:11px 0;position:fixed;right:0;top:0;z-index:30;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  .vbd-estetica-services .vbd-header__row{align-items:center;display:flex;justify-content:space-between}
+  .vbd-estetica-services .vbd-brand{align-items:center;display:inline-flex;gap:12px}
+  .vbd-estetica-services .vbd-brand__mark{align-items:center;border:1px solid var(--vbd-ink);border-radius:50%;display:inline-flex;font-family:var(--vbd-serif);font-size:20px;height:43px;justify-content:center;letter-spacing:-.04em;width:43px}
+  .vbd-estetica-services .vbd-brand__text{display:grid;line-height:1}.vbd-estetica-services .vbd-brand__text strong{color:var(--vbd-ink);font-family:var(--vbd-serif);font-size:20px;font-weight:600;letter-spacing:.08em}.vbd-estetica-services .vbd-brand__text span{font-size:8px;font-weight:700;letter-spacing:.24em;margin-top:6px;text-transform:uppercase}
+  .vbd-estetica-services .vbd-nav{align-items:center;display:flex;gap:24px}.vbd-estetica-services .vbd-nav>a:not(.vbd-btn){color:var(--vbd-ink);font-size:12px;font-weight:600}.vbd-estetica-services .vbd-nav .vbd-btn{min-height:43px}
+  .vbd-estetica-services .vbd-menu-toggle{align-items:center;background:transparent;border:0;color:var(--vbd-ink);cursor:pointer;display:none;height:46px;justify-content:center;padding:0;position:relative;width:46px;z-index:32}
+  .vbd-estetica-services .vbd-menu-toggle span,.vbd-estetica-services .vbd-menu-toggle span:before,.vbd-estetica-services .vbd-menu-toggle span:after{background:currentColor;content:"";display:block;height:1px;position:relative;transition:.25s ease;width:24px}.vbd-estetica-services .vbd-menu-toggle span:before{position:absolute;top:-7px}.vbd-estetica-services .vbd-menu-toggle span:after{position:absolute;top:7px}.vbd-estetica-services .vbd-menu-toggle.is-open span{background:transparent}.vbd-estetica-services .vbd-menu-toggle.is-open span:before{top:0;transform:rotate(45deg)}.vbd-estetica-services .vbd-menu-toggle.is-open span:after{top:0;transform:rotate(-45deg)}
+
+  .vbd-estetica-services .vbd-hero{align-items:flex-end;background-color:var(--vbd-ink);background-position:center;background-size:cover;color:white;display:flex;min-height:640px;padding:180px 0 95px;position:relative}
+  .vbd-estetica-services .vbd-hero:before{background:linear-gradient(90deg,rgba(30,20,23,.9),rgba(30,20,23,.5) 55%,rgba(30,20,23,.18));content:"";inset:0;position:absolute}
+  .vbd-estetica-services .vbd-hero__content{max-width:760px;position:relative;z-index:2}.vbd-estetica-services .vbd-hero .vbd-kicker{color:#efc7bd}.vbd-estetica-services .vbd-hero h1{font-family:var(--vbd-serif);font-size:clamp(62px,8vw,104px);font-weight:500;letter-spacing:-.045em;line-height:.88;margin:23px 0}.vbd-estetica-services .vbd-hero p{color:rgba(255,255,255,.8);font-size:18px;max-width:650px}
+  .vbd-estetica-services .vbd-category-nav{background:rgba(252,244,241,.97);border-bottom:1px solid var(--vbd-line);position:sticky;top:65px;z-index:20}
+  .vbd-estetica-services .vbd-category-nav__row{display:flex;gap:10px;overflow:auto;padding:15px 0;scrollbar-width:none}.vbd-estetica-services .vbd-category-nav__row::-webkit-scrollbar{display:none}.vbd-estetica-services .vbd-chip{border:1px solid var(--vbd-line);border-radius:999px;color:var(--vbd-ink);flex:0 0 auto;font-size:11px;font-weight:700;letter-spacing:.05em;padding:10px 15px;text-transform:uppercase;transition:.25s ease}.vbd-estetica-services .vbd-chip:hover{background:var(--vbd-rose);border-color:var(--vbd-rose);color:white}
+
+  .vbd-estetica-services .vbd-category{padding:105px 0}.vbd-estetica-services .vbd-category:nth-child(even){background:var(--vbd-surface)}
+  .vbd-estetica-services .vbd-category__intro{align-items:end;display:grid;gap:58px;grid-template-columns:.75fr 1.25fr;margin-bottom:48px}.vbd-estetica-services .vbd-category__image{border-radius:24px;height:360px;object-fit:cover;width:100%}.vbd-estetica-services .vbd-category__copy p{font-size:16px;margin-top:22px;max-width:590px}.vbd-estetica-services .vbd-category__number{color:rgba(142,79,91,.3);font-family:var(--vbd-serif);font-size:82px;line-height:.7;margin-bottom:20px}
+  .vbd-estetica-services .vbd-procedure-grid{display:grid;gap:18px;grid-template-columns:repeat(2,1fr)}
+  .vbd-estetica-services .vbd-procedure{background:rgba(255,255,255,.82);border:1px solid rgba(43,34,37,.08);border-radius:20px;display:flex;flex-direction:column;padding:28px;transition:.3s ease}.vbd-estetica-services .vbd-procedure:hover{box-shadow:var(--vbd-shadow);transform:translateY(-4px)}
+  .vbd-estetica-services .vbd-procedure__top{align-items:start;display:flex;gap:20px;justify-content:space-between}.vbd-estetica-services .vbd-procedure h3{color:var(--vbd-ink);font-family:var(--vbd-serif);font-size:29px;font-weight:500;line-height:1.06}.vbd-estetica-services .vbd-procedure__duration{border:1px solid var(--vbd-line);border-radius:999px;flex:0 0 auto;font-size:9px;font-weight:700;letter-spacing:.08em;padding:7px 9px;text-transform:uppercase}.vbd-estetica-services .vbd-procedure p{font-size:13px;line-height:1.7;margin:14px 0 21px}.vbd-estetica-services .vbd-procedure__foot{align-items:center;border-top:1px solid var(--vbd-line);display:flex;gap:18px;justify-content:space-between;margin-top:auto;padding-top:20px}.vbd-estetica-services .vbd-procedure__price{color:var(--vbd-rose-dark);font-family:var(--vbd-serif);font-size:23px;line-height:1}.vbd-estetica-services .vbd-procedure .vbd-btn{min-height:43px;padding-inline:17px}
+
+  .vbd-estetica-services .vbd-rules{background:var(--vbd-ink);color:rgba(255,255,255,.72);padding:100px 0}.vbd-estetica-services .vbd-rules .vbd-kicker{color:#efc7bd}.vbd-estetica-services .vbd-rules .vbd-title{color:white}.vbd-estetica-services .vbd-rules__grid{display:grid;gap:65px;grid-template-columns:.85fr 1.15fr}.vbd-estetica-services .vbd-rule-list{display:grid;gap:0}.vbd-estetica-services .vbd-rule{border-top:1px solid rgba(255,255,255,.14);display:grid;gap:18px;grid-template-columns:40px 1fr;padding:22px 0}.vbd-estetica-services .vbd-rule strong{color:white;display:block;font-family:var(--vbd-serif);font-size:22px;font-weight:500}.vbd-estetica-services .vbd-rule span{font-size:13px}.vbd-estetica-services .vbd-rule__icon{align-items:center;border:1px solid rgba(255,255,255,.3);border-radius:50%;display:flex;height:34px;justify-content:center;width:34px}
+  .vbd-estetica-services .vbd-cta{background:var(--vbd-rose-dark);color:white;padding:90px 0;text-align:center}.vbd-estetica-services .vbd-cta__content{margin:auto;max-width:760px}.vbd-estetica-services .vbd-cta h2{font-family:var(--vbd-serif);font-size:clamp(50px,7vw,80px);font-weight:500;letter-spacing:-.04em;line-height:.94}.vbd-estetica-services .vbd-cta p{color:rgba(255,255,255,.78);font-size:17px;margin:24px auto 31px;max-width:600px}.vbd-estetica-services .vbd-cta .vbd-btn{background:white;color:var(--vbd-ink)}
+  .vbd-estetica-services .vbd-footer{background:#21191b;color:rgba(255,255,255,.58);padding:35px 0}.vbd-estetica-services .vbd-footer__row{align-items:center;display:flex;font-size:11px;justify-content:space-between}.vbd-estetica-services .vbd-footer a{color:rgba(255,255,255,.85)}
+  .vbd-estetica-services .vbd-whatsapp{align-items:center;background:#247a4b;border-radius:999px;bottom:22px;box-shadow:0 14px 34px rgba(16,63,39,.27);color:white;display:flex;font-size:12px;font-weight:700;gap:9px;min-height:53px;padding:0 19px;position:fixed;right:22px;z-index:40}.vbd-estetica-services .vbd-whatsapp:before{align-items:center;border:1px solid rgba(255,255,255,.5);border-radius:50%;content:"↗";display:flex;height:27px;justify-content:center;width:27px}
+  .vbd-estetica-services .vbd-reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}.vbd-estetica-services .vbd-reveal.is-visible{opacity:1;transform:none}
+
+  @media(max-width:900px){.vbd-estetica-services .vbd-nav>a:not(.vbd-btn){display:none}.vbd-estetica-services .vbd-menu-toggle{display:inline-flex}.vbd-estetica-services .vbd-nav.is-open{align-items:stretch;background:var(--vbd-bg);box-shadow:var(--vbd-shadow);display:flex;flex-direction:column;gap:0;left:20px;padding:74px 24px 25px;position:absolute;right:20px;top:9px;z-index:31}.vbd-estetica-services .vbd-nav.is-open>a:not(.vbd-btn){border-bottom:1px solid var(--vbd-line);display:block;font-size:14px;padding:14px 2px}.vbd-estetica-services .vbd-nav.is-open>.vbd-btn{margin-top:18px}.vbd-estetica-services .vbd-category__intro{gap:38px;grid-template-columns:.9fr 1.1fr}}
+  @media(max-width:767px){.vbd-estetica-services .vbd-container{width:min(100% - 34px,620px)}.vbd-estetica-services .vbd-brand__mark{height:38px;width:38px}.vbd-estetica-services .vbd-brand__text strong{font-size:17px}.vbd-estetica-services .vbd-nav>.vbd-btn{display:none}.vbd-estetica-services .vbd-nav.is-open>.vbd-btn{display:inline-flex}.vbd-estetica-services .vbd-hero{min-height:570px;padding:150px 0 70px}.vbd-estetica-services .vbd-hero:before{background:linear-gradient(0deg,rgba(30,20,23,.9),rgba(30,20,23,.45))}.vbd-estetica-services .vbd-hero h1{font-size:58px}.vbd-estetica-services .vbd-category-nav{top:61px}.vbd-estetica-services .vbd-category{padding:76px 0}.vbd-estetica-services .vbd-category__intro{align-items:start;gap:32px;grid-template-columns:1fr}.vbd-estetica-services .vbd-category__image{height:310px;order:2}.vbd-estetica-services .vbd-category__number{font-size:64px}.vbd-estetica-services .vbd-title{font-size:47px}.vbd-estetica-services .vbd-procedure-grid{grid-template-columns:1fr}.vbd-estetica-services .vbd-procedure__top{gap:12px}.vbd-estetica-services .vbd-procedure__foot{align-items:stretch;flex-direction:column}.vbd-estetica-services .vbd-procedure .vbd-btn{width:100%}.vbd-estetica-services .vbd-rules__grid{grid-template-columns:1fr}.vbd-estetica-services .vbd-footer__row{align-items:flex-start;flex-direction:column;gap:10px}.vbd-estetica-services .vbd-whatsapp{bottom:14px;font-size:0;height:55px;padding:0;right:14px;width:55px}.vbd-estetica-services .vbd-whatsapp:before{border:0;font-size:18px}}
+  @media(prefers-reduced-motion:reduce){.vbd-estetica-services *,.vbd-estetica-services *:before,.vbd-estetica-services *:after{animation-duration:.01ms!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.vbd-estetica-services .vbd-reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="vbd-estetica-services" id="vbd-estetica-servicos">
+  <header class="vbd-header">
+    <div class="vbd-container vbd-header__row">
+      <a class="vbd-brand" data-home-link href="../" aria-label="Voltar ao início"><span class="vbd-brand__mark">ES</span><span class="vbd-brand__text"><strong data-brand-short>ESSENZA</strong><span>Estética & Bem-estar</span></span></a>
+      <button class="vbd-menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" data-menu-toggle><span></span></button>
+      <nav class="vbd-nav" aria-label="Menu principal" data-menu>
+        <a data-home-link href="../">Início</a><a data-home-section="sobre" href="../#sobre">Sobre</a><a href="#facial">Facial</a><a href="#corporal">Corporal</a><a href="#massagens">Massagens</a><a class="vbd-btn vbd-btn--primary" data-whatsapp href="#">Agendar ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="vbd-hero" data-bg="rejuvenescimento">
+      <div class="vbd-container"><div class="vbd-hero__content vbd-reveal"><span class="vbd-kicker" data-brand-name>Essenza Estética</span><h1>Serviços & Valores</h1><p>Conheça nossos tratamentos, encontre o cuidado ideal para você e fale conosco pelo WhatsApp para agendar.</p></div></div>
+    </section>
+    <nav class="vbd-category-nav" aria-label="Categorias de serviços"><div class="vbd-container vbd-category-nav__row"><a class="vbd-chip" href="#facial">Estética facial</a><a class="vbd-chip" href="#corporal">Estética corporal</a><a class="vbd-chip" href="#massagens">Massagens</a><a class="vbd-chip" href="#sobrancelhas">Sobrancelhas</a><a class="vbd-chip" href="#depilacao">Depilação</a></div></nav>
+
+    <section class="vbd-category" id="facial"><div class="vbd-container">
+      <div class="vbd-category__intro vbd-reveal"><img class="vbd-category__image" data-img="facial" width="900" height="760" alt="Tratamentos de estética facial"><div class="vbd-category__copy"><div class="vbd-category__number">01</div><span class="vbd-kicker">Estética facial</span><h2 class="vbd-title">Cuidado e renovação para sua pele</h2><p>Protocolos escolhidos de acordo com a avaliação e as necessidades da sua pele.</p></div></div>
+      <div class="vbd-procedure-grid">
+        <article class="vbd-procedure vbd-reveal"><div class="vbd-procedure__top"><h3>Limpeza de Pele Profunda</h3><span class="vbd-procedure__duration">90 min</span></div><p>Higienização, esfoliação, extração e finalização personalizada conforme a necessidade da pele.</p><div class="vbd-procedure__foot"><span class="vbd-procedure__price">a partir de R$ 129</span><a class="vbd-btn vbd-btn--primary" data-service="Limpeza de Pele Profunda" href="#">Agendar ↗</a></div></article>
+        <article class="vbd-procedure vbd-reveal"><div class="vbd-procedure__top"><h3>Revitalização Facial</h3><span class="vbd-procedure__duration">60 min</span></div><p>Protocolo de hidratação e luminosidade para uma pele com mais viço e aparência descansada.</p><div class="vbd-procedure__foot"><span class="vbd-procedure__price">a partir de R$ 149</span><a class="vbd-btn vbd-btn--primary" data-service="Revitalização Facial" href="#">Agendar ↗</a></div></article>
+        <article class="vbd-procedure vbd-reveal"><div class="vbd-procedure__top"><h3>Peeling de Renovação</h3><span class="vbd-procedure__duration">50 min</span></div><p>Renovação controlada para ajudar na textura, uniformidade e luminosidade da pele.</p><div class="vbd-procedure__foot"><span class="vbd-procedure__price">a partir de R$ 179</span><a class="vbd-btn vbd-btn--primary" data-service="Peeling de Renovação" href="#">Agendar ↗</a></div></article>
+        <article class="vbd-procedure vbd-reveal"><div class="vbd-procedure__top"><h3>Hidratação Facial</h3><span class="vbd-procedure__duration">50 min</span></div><p>Cuidado restaurador que auxilia no conforto, na maciez e no equilíbrio da barreira da pele.</p><div class="vbd-procedure__foot"><span class="vbd-procedure__price">a partir de R$ 119</span><a class="vbd-btn vbd-btn--primary" data-service="Hidratação Facial" href="#">Agendar ↗</a></div></article>
+      </div>
+    </div></section>
+
+    <section class="vbd-category" id="corporal"><div class="vbd-container">
+      <div class="vbd-category__intro vbd-reveal"><img class="vbd-category__image" data-img="corpo" width="900" height="760" loading="lazy" alt="Tratamentos de estética corporal"><div class="vbd-category__copy"><div class="vbd-category__number">02</div><span class="vbd-kicker">Estética corporal</span><h2 class="vbd-title">Protocolos para contorno e bem-estar</h2><p>Cada plano de cuidado é adaptado aos seus objetivos, à sua rotina e à avaliação profissional.</p></div></div>
+      <div class="vbd-procedure-grid">
+        <article class="vbd-procedure vbd-reveal"><div class="vbd-procedure__top"><h3>Massagem Modeladora</h3><span class="vbd-procedure__duration">50 min</span></div><p>Técnica manual intensa e personalizada, direcionada para regiões escolhidas na avaliação.</p><div class="vbd-procedure__foot"><span class="vbd-procedure__price">a partir de R$ 119</span><a class="vbd-btn vbd-btn--primary" data-service="Massagem Modeladora" href="#">Agendar ↗</a></div></article>
+        <article class="vbd-procedure vbd-reveal"><div class="vbd-procedure__top"><h3>Protocolo Redutor</h3><span class="vbd-procedure__duration">60 min</span></div><p>Combinação personalizada de técnicas e cosméticos profissionais para o cuidado corporal.</p><div class="vbd-procedure__foot"><span class="vbd-procedure__price">sob avaliação</span><a class="vbd-btn vbd-btn--primary" data-service="Protocolo Redutor" href="#">Agendar ↗</a></div></article>
+        <article class="vbd-procedure vbd-reveal"><div class="vbd-procedure__top"><h3>Tratamento para Celulite</h3><span class="vbd-procedure__duration">60 min</span></div><p>Plano construído após avaliação, com técnicas selecionadas para textura e aspecto da pele.</p><div class="vbd-procedure__foot"><span class="vbd-procedure__price">sob avaliação</span><a class="vbd-btn vbd-btn--primary" data-service="Tratamento para Celulite" href="#">Agendar ↗</a></div></article>
+        <article class="vbd-procedure vbd-reveal"><div class="vbd-procedure__top"><h3>Esfoliação Corporal</h3><span class="vbd-procedure__duration">45 min</span></div><p>Renovação delicada seguida de hidratação para uma pele mais macia e uniforme.</p><div class="vbd-procedure__foot"><span class="vbd-procedure__price">a partir de R$ 109</span><a class="vbd-btn vbd-btn--primary" data-service="Esfoliação Corporal" href="#">Agendar ↗</a></div></article>
+      </div>
+    </div></section>
+
+    <section class="vbd-category" id="massagens"><div class="vbd-container">
+      <div class="vbd-category__intro vbd-reveal"><img class="vbd-category__image" data-img="espaco" width="900" height="760" loading="lazy" alt="Massagens e bem-estar"><div class="vbd-category__copy"><div class="vbd-category__number">03</div><span class="vbd-kicker">Massagens</span><h2 class="vbd-title">Uma pausa para respirar e se cuidar</h2><p>Técnicas manuais realizadas em um ambiente tranquilo, com ritmo e pressão ajustados para você.</p></div></div>
+      <div class="vbd-procedure-grid">
+        <article class="vbd-procedure vbd-reveal"><div class="vbd-procedure__top"><h3>Drenagem Linfática</h3><span class="vbd-procedure__duration">60 min</span></div><p>Movimentos suaves e ritmados que promovem sensação de leveza e relaxamento corporal.</p><div class="vbd-procedure__foot"><span class="vbd-procedure__price">a partir de R$ 99</span><a class="vbd-btn vbd-btn--primary" data-service="Drenagem Linfática" href="#">Agendar ↗</a></div></article>
+        <article class="vbd-procedure vbd-reveal"><div class="vbd-procedure__top"><h3>Massagem Relaxante</h3><span class="vbd-procedure__duration">60 min</span></div><p>Movimentos fluidos para aliviar tensões e transformar o atendimento em um momento de pausa.</p><div class="vbd-procedure__foot"><span class="vbd-procedure__price">a partir de R$ 109</span><a class="vbd-btn vbd-btn--primary" data-service="Massagem Relaxante" href="#">Agendar ↗</a></div></article>
+      </div>
+    </div></section>
+
+    <section class="vbd-category" id="sobrancelhas"><div class="vbd-container">
+      <div class="vbd-category__intro vbd-reveal"><img class="vbd-category__image" data-img="sobrancelha" width="900" height="760" loading="lazy" alt="Design de sobrancelhas"><div class="vbd-category__copy"><div class="vbd-category__number">04</div><span class="vbd-kicker">Sobrancelhas</span><h2 class="vbd-title">Leveza e harmonia para o olhar</h2><p>Mapeamento personalizado que respeita o formato do rosto, os fios e a sua preferência.</p></div></div>
+      <div class="vbd-procedure-grid">
+        <article class="vbd-procedure vbd-reveal"><div class="vbd-procedure__top"><h3>Design Personalizado</h3><span class="vbd-procedure__duration">40 min</span></div><p>Mapeamento e definição do formato para valorizar seus traços com naturalidade.</p><div class="vbd-procedure__foot"><span class="vbd-procedure__price">a partir de R$ 45</span><a class="vbd-btn vbd-btn--primary" data-service="Design de Sobrancelhas" href="#">Agendar ↗</a></div></article>
+        <article class="vbd-procedure vbd-reveal"><div class="vbd-procedure__top"><h3>Design com Henna</h3><span class="vbd-procedure__duration">50 min</span></div><p>Design personalizado com preenchimento temporário para realçar o formato.</p><div class="vbd-procedure__foot"><span class="vbd-procedure__price">a partir de R$ 60</span><a class="vbd-btn vbd-btn--primary" data-service="Design com Henna" href="#">Agendar ↗</a></div></article>
+      </div>
+    </div></section>
+
+    <section class="vbd-category" id="depilacao"><div class="vbd-container">
+      <div class="vbd-category__intro vbd-reveal"><img class="vbd-category__image" data-img="sobre" width="900" height="760" loading="lazy" alt="Cuidados de depilação"><div class="vbd-category__copy"><div class="vbd-category__number">05</div><span class="vbd-kicker">Depilação</span><h2 class="vbd-title">Cuidado, conforto e atenção à pele</h2><p>Procedimentos realizados com higiene, técnica e orientação de cuidados antes e depois.</p></div></div>
+      <div class="vbd-procedure-grid">
+        <article class="vbd-procedure vbd-reveal"><div class="vbd-procedure__top"><h3>Depilação Facial</h3><span class="vbd-procedure__duration">30 min</span></div><p>Cuidado delicado para regiões faciais, respeitando a sensibilidade da pele.</p><div class="vbd-procedure__foot"><span class="vbd-procedure__price">consulte regiões</span><a class="vbd-btn vbd-btn--primary" data-service="Depilação Facial" href="#">Agendar ↗</a></div></article>
+        <article class="vbd-procedure vbd-reveal"><div class="vbd-procedure__top"><h3>Depilação Corporal</h3><span class="vbd-procedure__duration">variável</span></div><p>Atendimento por região, com materiais descartáveis e orientação individual.</p><div class="vbd-procedure__foot"><span class="vbd-procedure__price">consulte regiões</span><a class="vbd-btn vbd-btn--primary" data-service="Depilação Corporal" href="#">Agendar ↗</a></div></article>
+      </div>
+    </div></section>
+
+    <section class="vbd-rules" id="regras"><div class="vbd-container vbd-rules__grid"><div class="vbd-reveal"><span class="vbd-kicker">Antes de agendar</span><h2 class="vbd-title">Tudo claro desde o primeiro contato</h2><p style="margin-top:25px">As regras abaixo são demonstrativas e devem ser substituídas pelas condições reais da profissional.</p></div><div class="vbd-rule-list vbd-reveal"><div class="vbd-rule"><span class="vbd-rule__icon">1</span><div><strong>Confirmação do horário</strong><span>O atendimento é confirmado pelo WhatsApp após o envio das orientações.</span></div></div><div class="vbd-rule"><span class="vbd-rule__icon">2</span><div><strong>Cancelamentos e reagendamentos</strong><span>Avise com antecedência para que possamos reorganizar a agenda.</span></div></div><div class="vbd-rule"><span class="vbd-rule__icon">3</span><div><strong>Formas de pagamento</strong><span>Pix e cartão. Consulte as condições para pacotes de atendimento.</span></div></div></div></div></section>
+    <section class="vbd-cta"><div class="vbd-container vbd-cta__content vbd-reveal"><h2>Encontrou o cuidado que combina com você?</h2><p>Fale conosco para tirar dúvidas, receber orientação e consultar os próximos horários.</p><a class="vbd-btn" data-whatsapp href="#">Conversar pelo WhatsApp ↗</a></div></section>
+  </main>
+  <footer class="vbd-footer"><div class="vbd-container vbd-footer__row"><span>© <span data-year></span> <span data-brand-name>Essenza Estética</span> • Site demonstrativo</span><span>Site Portfólio por <a data-whatsapp href="#">Vitrine Beleza Digital</a></span></div></footer>
+  <a class="vbd-whatsapp" data-whatsapp href="#" aria-label="Conversar pelo WhatsApp">WhatsApp</a>
+</div>
+
+<script>
+(function(){
+  const root=document.getElementById('vbd-estetica-servicos'); if(!root)return;
+  /* ======================== CONFIGURAÇÃO RÁPIDA ======================== */
+  const CONFIG={
+    brandName:'Essenza Estética',
+    brandShort:'ESSENZA',
+    whatsapp:'5511965125105',
+    generalMessage:'Olá! Vi a demonstração Essenza Estética e quero saber como ficaria meu Site Portfólio.',
+    imageBase:'../assets/images/',
+    homeUrl:'../',
+    colors:{bg:'#fcf4f1',surface:'#f7eae6',rose:'#b96f7c',roseDark:'#8e4f5b',ink:'#2b2225'},
+    images:{hero:'essenza-hero.webp',sobre:'essenza-sobre.webp',espaco:'essenza-espaco.webp',facial:'essenza-facial.webp',corpo:'essenza-corpo.webp',sobrancelha:'essenza-sobrancelha.webp',rejuvenescimento:'essenza-facial.webp'}
+  };
+  const imageUrl=key=>CONFIG.imageBase.replace(/\/$/,'')+'/'+CONFIG.images[key];
+  root.style.setProperty('--vbd-bg',CONFIG.colors.bg);root.style.setProperty('--vbd-surface',CONFIG.colors.surface);root.style.setProperty('--vbd-rose',CONFIG.colors.rose);root.style.setProperty('--vbd-rose-dark',CONFIG.colors.roseDark);root.style.setProperty('--vbd-ink',CONFIG.colors.ink);
+  root.querySelectorAll('[data-brand-name]').forEach(el=>el.textContent=CONFIG.brandName);root.querySelectorAll('[data-brand-short]').forEach(el=>el.textContent=CONFIG.brandShort);
+  root.querySelectorAll('[data-img]').forEach(img=>img.src=imageUrl(img.dataset.img));
+  root.querySelectorAll('[data-bg]').forEach(el=>el.style.backgroundImage='url("'+imageUrl(el.dataset.bg)+'")');
+  root.querySelectorAll('[data-home-link]').forEach(a=>a.href=CONFIG.homeUrl);
+  root.querySelectorAll('[data-home-section]').forEach(a=>a.href=CONFIG.homeUrl+'#'+a.dataset.homeSection);
+  root.querySelectorAll('[data-whatsapp]').forEach(a=>{a.href='https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(CONFIG.generalMessage);a.target='_blank';a.rel='noopener noreferrer'});
+  root.querySelectorAll('[data-service]').forEach(a=>{const msg='Olá! Vi como o serviço '+a.dataset.service+' aparece na demonstração e quero saber como ficaria o Site Portfólio do meu negócio.';a.href='https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(msg);a.target='_blank';a.rel='noopener noreferrer'});
+  root.querySelectorAll('[data-year]').forEach(el=>el.textContent=new Date().getFullYear());
+  const toggle=root.querySelector('[data-menu-toggle]'),menu=root.querySelector('[data-menu]');
+  toggle.addEventListener('click',()=>{const open=!menu.classList.contains('is-open');menu.classList.toggle('is-open',open);toggle.classList.toggle('is-open',open);toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Fechar menu':'Abrir menu')});
+  menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('is-open');toggle.classList.remove('is-open');toggle.setAttribute('aria-expanded','false')}));
+  root.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const target=root.querySelector(a.getAttribute('href'));if(target){e.preventDefault();target.scrollIntoView({behavior:'smooth',block:'start'})}}));
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduced||!('IntersectionObserver'in window))root.querySelectorAll('.vbd-reveal').forEach(el=>el.classList.add('is-visible'));else{const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}}),{threshold:.1});root.querySelectorAll('.vbd-reveal').forEach(el=>observer.observe(el))}
+})();
+</script>
+</body>
+</html>
