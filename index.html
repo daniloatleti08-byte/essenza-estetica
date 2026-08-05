@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#8e4f5b">
+<meta name="description" content="Essenza Estética: tratamentos faciais e corporais personalizados, bem-estar e agendamento pelo WhatsApp.">
+<title>Essenza Estética | Beleza e bem-estar</title>
+
+<!--
+  VITRINE BELEZA DIGITAL — TEMPLATE ESSENZA ESTÉTICA
+  PÁGINA: INÍCIO
+  VERSÃO: site estático para GitHub e Vercel
+  PERSONALIZAÇÃO RÁPIDA: procure por "CONFIGURAÇÃO RÁPIDA" no final do arquivo.
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: #fcf4f1; }
+  .vbd-estetica {
+    --vbd-bg: #fcf4f1;
+    --vbd-surface: #f7eae6;
+    --vbd-rose: #b96f7c;
+    --vbd-rose-dark: #8e4f5b;
+    --vbd-ink: #2b2225;
+    --vbd-text: #4a393d;
+    --vbd-warm: #d4a08a;
+    --vbd-white: #ffffff;
+    --vbd-line: rgba(43, 34, 37, .13);
+    --vbd-shadow: 0 24px 70px rgba(78, 45, 53, .13);
+    --vbd-serif: "Cormorant Garamond", Georgia, serif;
+    --vbd-sans: "DM Sans", Arial, sans-serif;
+    color: var(--vbd-text);
+    background: var(--vbd-bg);
+    font-family: var(--vbd-sans);
+    font-size: 16px;
+    line-height: 1.65;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .vbd-estetica, .vbd-estetica * { box-sizing: border-box; }
+  .vbd-estetica h1, .vbd-estetica h2, .vbd-estetica h3, .vbd-estetica p { margin: 0; }
+  .vbd-estetica a { color: inherit; text-decoration: none; }
+  .vbd-estetica button { font: inherit; }
+  .vbd-estetica img { display: block; max-width: 100%; }
+
+  .vbd-estetica .vbd-container {
+    width: min(1180px, calc(100% - 48px));
+    margin-inline: auto;
+  }
+
+  .vbd-estetica .vbd-kicker {
+    align-items: center;
+    color: var(--vbd-rose-dark);
+    display: inline-flex;
+    font-size: 11px;
+    font-weight: 700;
+    gap: 10px;
+    letter-spacing: .19em;
+    text-transform: uppercase;
+  }
+
+  .vbd-estetica .vbd-kicker::before {
+    background: currentColor;
+    content: "";
+    height: 1px;
+    width: 28px;
+  }
+
+  .vbd-estetica .vbd-title {
+    color: var(--vbd-ink);
+    font-family: var(--vbd-serif);
+    font-size: clamp(42px, 5vw, 70px);
+    font-weight: 500;
+    letter-spacing: -.035em;
+    line-height: .98;
+    margin-top: 17px;
+  }
+
+  .vbd-estetica .vbd-copy { font-size: 17px; line-height: 1.85; }
+
+  .vbd-estetica .vbd-btn {
+    align-items: center;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    font-size: 13px;
+    font-weight: 700;
+    gap: 10px;
+    justify-content: center;
+    letter-spacing: .055em;
+    min-height: 54px;
+    padding: 0 25px;
+    text-transform: uppercase;
+    transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+  }
+
+  .vbd-estetica .vbd-btn:hover { transform: translateY(-2px); }
+  .vbd-estetica .vbd-btn:focus-visible,
+  .vbd-estetica a:focus-visible,
+  .vbd-estetica button:focus-visible { outline: 3px solid rgba(185, 111, 124, .5); outline-offset: 4px; }
+  .vbd-estetica .vbd-btn--primary { background: var(--vbd-rose); color: var(--vbd-white); box-shadow: 0 15px 35px rgba(142, 79, 91, .24); }
+  .vbd-estetica .vbd-btn--primary:hover { background: var(--vbd-rose-dark); }
+  .vbd-estetica .vbd-btn--light { background: var(--vbd-white); color: var(--vbd-ink); }
+  .vbd-estetica .vbd-btn--line { border-color: rgba(255,255,255,.6); color: var(--vbd-white); }
+  .vbd-estetica .vbd-btn__arrow { font-size: 20px; font-weight: 400; line-height: 0; }
+
+  .vbd-estetica .vbd-header {
+    color: var(--vbd-white);
+    left: 0;
+    padding: 18px 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+    transition: background .3s ease, box-shadow .3s ease, padding .3s ease;
+    z-index: 30;
+  }
+
+  .vbd-estetica .vbd-header.is-fixed {
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    background: rgba(252, 244, 241, .94);
+    box-shadow: 0 12px 40px rgba(43,34,37,.08);
+    color: var(--vbd-ink);
+    padding: 10px 0;
+    position: fixed;
+  }
+
+  .vbd-estetica .vbd-header__row { align-items: center; display: flex; justify-content: space-between; }
+  .vbd-estetica .vbd-brand { align-items: center; display: inline-flex; gap: 12px; }
+  .vbd-estetica .vbd-brand__mark {
+    align-items: center;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    display: inline-flex;
+    font-family: var(--vbd-serif);
+    font-size: 20px;
+    height: 43px;
+    justify-content: center;
+    letter-spacing: -.04em;
+    width: 43px;
+  }
+  .vbd-estetica .vbd-brand__text { display: grid; line-height: 1; }
+  .vbd-estetica .vbd-brand__text strong { font-family: var(--vbd-serif); font-size: 20px; font-weight: 600; letter-spacing: .08em; }
+  .vbd-estetica .vbd-brand__text span { font-size: 8px; font-weight: 700; letter-spacing: .24em; margin-top: 6px; text-transform: uppercase; }
+  .vbd-estetica .vbd-nav { align-items: center; display: flex; gap: 26px; }
+  .vbd-estetica .vbd-nav a:not(.vbd-btn) { font-size: 12px; font-weight: 600; letter-spacing: .055em; position: relative; }
+  .vbd-estetica .vbd-nav a:not(.vbd-btn)::after { background: currentColor; bottom: -5px; content: ""; height: 1px; left: 0; position: absolute; transform: scaleX(0); transform-origin: right; transition: transform .25s ease; width: 100%; }
+  .vbd-estetica .vbd-nav a:not(.vbd-btn):hover::after { transform: scaleX(1); transform-origin: left; }
+  .vbd-estetica .vbd-nav .vbd-btn { min-height: 44px; padding-inline: 20px; }
+  .vbd-estetica .vbd-menu-toggle { align-items: center; background: transparent; border: 0; color: inherit; cursor: pointer; display: none; height: 46px; justify-content: center; padding: 0; position: relative; width: 46px; z-index: 32; }
+  .vbd-estetica .vbd-menu-toggle span,
+  .vbd-estetica .vbd-menu-toggle span::before,
+  .vbd-estetica .vbd-menu-toggle span::after { background: currentColor; content: ""; display: block; height: 1px; position: relative; transition: .25s ease; width: 24px; }
+  .vbd-estetica .vbd-menu-toggle span::before { position: absolute; top: -7px; }
+  .vbd-estetica .vbd-menu-toggle span::after { position: absolute; top: 7px; }
+  .vbd-estetica .vbd-menu-toggle.is-open span { background: transparent; }
+  .vbd-estetica .vbd-menu-toggle.is-open span::before { top: 0; transform: rotate(45deg); }
+  .vbd-estetica .vbd-menu-toggle.is-open span::after { top: 0; transform: rotate(-45deg); }
+
+  .vbd-estetica .vbd-hero {
+    align-items: flex-end;
+    background-color: var(--vbd-ink);
+    background-position: center;
+    background-size: cover;
+    color: var(--vbd-white);
+    display: flex;
+    min-height: 94vh;
+    overflow: hidden;
+    padding: 170px 0 92px;
+    position: relative;
+  }
+  .vbd-estetica .vbd-hero::before { background: linear-gradient(90deg, rgba(25,17,20,.88) 0%, rgba(25,17,20,.58) 46%, rgba(25,17,20,.1) 80%), linear-gradient(0deg, rgba(25,17,20,.52), transparent 48%); content: ""; inset: 0; position: absolute; }
+  .vbd-estetica .vbd-hero::after { border: 1px solid rgba(255,255,255,.2); border-radius: 50%; content: ""; height: 420px; position: absolute; right: -210px; top: 20%; width: 420px; }
+  .vbd-estetica .vbd-hero__content { max-width: 720px; position: relative; z-index: 2; }
+  .vbd-estetica .vbd-hero .vbd-kicker { color: #f2d9d3; }
+  .vbd-estetica .vbd-hero h1 { font-family: var(--vbd-serif); font-size: clamp(62px, 8vw, 108px); font-weight: 500; letter-spacing: -.045em; line-height: .86; margin: 24px 0 28px; max-width: 760px; }
+  .vbd-estetica .vbd-hero h1 em { color: #efc7bd; display: block; font-weight: 400; }
+  .vbd-estetica .vbd-hero__lead { color: rgba(255,255,255,.86); font-size: clamp(16px, 1.6vw, 19px); line-height: 1.75; max-width: 600px; }
+  .vbd-estetica .vbd-hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+  .vbd-estetica .vbd-hero__proof { align-items: center; color: rgba(255,255,255,.68); display: flex; font-size: 12px; gap: 12px; letter-spacing: .035em; margin-top: 24px; }
+  .vbd-estetica .vbd-hero__proof::before { background: #b9cfba; border-radius: 50%; box-shadow: 0 0 0 5px rgba(185,207,186,.16); content: ""; height: 7px; width: 7px; }
+
+  .vbd-estetica .vbd-marquee { background: var(--vbd-rose-dark); color: var(--vbd-white); overflow: hidden; padding: 16px 0; white-space: nowrap; }
+  .vbd-estetica .vbd-marquee__track { animation: vbd-marquee 28s linear infinite; display: inline-flex; min-width: max-content; }
+  .vbd-estetica .vbd-marquee__track span { font-family: var(--vbd-serif); font-size: 18px; letter-spacing: .03em; padding-right: 40px; }
+  @keyframes vbd-marquee { to { transform: translateX(-50%); } }
+
+  .vbd-estetica .vbd-section { padding: 112px 0; }
+  .vbd-estetica .vbd-about { background: radial-gradient(circle at 8% 20%, rgba(212,160,138,.17), transparent 27%), var(--vbd-bg); }
+  .vbd-estetica .vbd-about__grid { align-items: center; display: grid; gap: 85px; grid-template-columns: .92fr 1.08fr; }
+  .vbd-estetica .vbd-about__visual { min-height: 620px; position: relative; }
+  .vbd-estetica .vbd-about__main { border-radius: 180px 180px 24px 24px; height: 550px; object-fit: cover; width: 76%; }
+  .vbd-estetica .vbd-about__detail { border: 9px solid var(--vbd-bg); border-radius: 22px; bottom: 0; height: 270px; object-fit: cover; position: absolute; right: 0; width: 47%; }
+  .vbd-estetica .vbd-about__seal { align-items: center; background: var(--vbd-rose); border: 7px solid var(--vbd-bg); border-radius: 50%; color: var(--vbd-white); display: flex; flex-direction: column; font-size: 9px; font-weight: 700; height: 116px; justify-content: center; letter-spacing: .14em; position: absolute; right: 17%; text-align: center; text-transform: uppercase; top: 40px; transform: rotate(7deg); width: 116px; }
+  .vbd-estetica .vbd-about__seal strong { font-family: var(--vbd-serif); font-size: 28px; font-weight: 500; letter-spacing: 0; line-height: 1; }
+  .vbd-estetica .vbd-about__content .vbd-copy { margin-top: 27px; max-width: 570px; }
+  .vbd-estetica .vbd-signature { color: var(--vbd-rose-dark); font-family: var(--vbd-serif); font-size: 30px; font-style: italic; margin-top: 27px; }
+  .vbd-estetica .vbd-trust-row { border-top: 1px solid var(--vbd-line); display: grid; gap: 14px; grid-template-columns: repeat(3,1fr); margin-top: 38px; padding-top: 28px; }
+  .vbd-estetica .vbd-trust-row strong { color: var(--vbd-ink); display: block; font-family: var(--vbd-serif); font-size: 22px; font-weight: 500; line-height: 1.1; }
+  .vbd-estetica .vbd-trust-row span { display: block; font-size: 11px; line-height: 1.4; margin-top: 7px; }
+
+  .vbd-estetica .vbd-services { background: var(--vbd-surface); }
+  .vbd-estetica .vbd-section-head { align-items: end; display: flex; gap: 30px; justify-content: space-between; margin-bottom: 55px; }
+  .vbd-estetica .vbd-section-head__title { max-width: 690px; }
+  .vbd-estetica .vbd-section-head__copy { max-width: 430px; }
+  .vbd-estetica .vbd-service-grid { display: grid; gap: 22px; grid-template-columns: repeat(3,1fr); }
+  .vbd-estetica .vbd-service-card { background: var(--vbd-white); border: 1px solid rgba(43,34,37,.07); border-radius: 22px; box-shadow: 0 10px 35px rgba(78,45,53,.055); overflow: hidden; position: relative; transition: transform .3s ease, box-shadow .3s ease; }
+  .vbd-estetica .vbd-service-card:hover { box-shadow: var(--vbd-shadow); transform: translateY(-6px); }
+  .vbd-estetica .vbd-service-card__image { aspect-ratio: 1.18; overflow: hidden; }
+  .vbd-estetica .vbd-service-card__image img { height: 100%; object-fit: cover; transition: transform .6s ease; width: 100%; }
+  .vbd-estetica .vbd-service-card:hover img { transform: scale(1.045); }
+  .vbd-estetica .vbd-service-card__tag { background: rgba(252,244,241,.94); border-radius: 999px; color: var(--vbd-rose-dark); font-size: 9px; font-weight: 700; left: 15px; letter-spacing: .12em; padding: 8px 12px; position: absolute; text-transform: uppercase; top: 15px; }
+  .vbd-estetica .vbd-service-card__body { padding: 24px 24px 27px; }
+  .vbd-estetica .vbd-service-card h3 { color: var(--vbd-ink); font-family: var(--vbd-serif); font-size: 29px; font-weight: 500; line-height: 1; }
+  .vbd-estetica .vbd-service-card p { font-size: 13px; line-height: 1.65; margin-top: 13px; min-height: 44px; }
+  .vbd-estetica .vbd-service-card__foot { align-items: center; border-top: 1px solid var(--vbd-line); display: flex; justify-content: space-between; margin-top: 20px; padding-top: 18px; }
+  .vbd-estetica .vbd-service-card__price { color: var(--vbd-rose-dark); font-family: var(--vbd-serif); font-size: 20px; }
+  .vbd-estetica .vbd-text-link { color: var(--vbd-ink); font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+  .vbd-estetica .vbd-services__cta { display: flex; justify-content: center; margin-top: 40px; }
+
+  .vbd-estetica .vbd-results { background: var(--vbd-ink); color: rgba(255,255,255,.7); }
+  .vbd-estetica .vbd-results .vbd-kicker { color: #efc7bd; }
+  .vbd-estetica .vbd-results .vbd-title { color: var(--vbd-white); }
+  .vbd-estetica .vbd-gallery { display: grid; gap: 16px; grid-auto-rows: 260px; grid-template-columns: repeat(12,1fr); }
+  .vbd-estetica .vbd-gallery__item { background: #49383e; border: 0; border-radius: 20px; cursor: zoom-in; grid-column: span 4; overflow: hidden; padding: 0; position: relative; }
+  .vbd-estetica .vbd-gallery__item:nth-child(1), .vbd-estetica .vbd-gallery__item:nth-child(5) { grid-column: span 5; }
+  .vbd-estetica .vbd-gallery__item:nth-child(2), .vbd-estetica .vbd-gallery__item:nth-child(4) { grid-column: span 3; }
+  .vbd-estetica .vbd-gallery__item:nth-child(3), .vbd-estetica .vbd-gallery__item:nth-child(6) { grid-column: span 4; }
+  .vbd-estetica .vbd-gallery__item img { height: 100%; object-fit: cover; transition: transform .5s ease, filter .4s ease; width: 100%; }
+  .vbd-estetica .vbd-gallery__item::after { align-items: center; background: rgba(43,34,37,.4); color: white; content: "+"; display: flex; font-family: var(--vbd-serif); font-size: 38px; inset: 0; justify-content: center; opacity: 0; position: absolute; transition: opacity .3s ease; }
+  .vbd-estetica .vbd-gallery__item:hover img { transform: scale(1.04); }
+  .vbd-estetica .vbd-gallery__item:hover::after { opacity: 1; }
+  .vbd-estetica .vbd-results__cta { align-items: center; display: flex; justify-content: space-between; margin-top: 35px; }
+
+  .vbd-estetica .vbd-space__grid { align-items: center; display: grid; gap: 74px; grid-template-columns: 1.1fr .9fr; }
+  .vbd-estetica .vbd-space__image { border-radius: 26px; min-height: 620px; object-fit: cover; width: 100%; }
+  .vbd-estetica .vbd-space__content .vbd-copy { margin-top: 25px; }
+  .vbd-estetica .vbd-feature-list { display: grid; gap: 0; grid-template-columns: repeat(2,1fr); margin-top: 35px; }
+  .vbd-estetica .vbd-feature { align-items: center; border-bottom: 1px solid var(--vbd-line); color: var(--vbd-ink); display: flex; font-size: 13px; font-weight: 600; gap: 11px; padding: 17px 8px 17px 0; }
+  .vbd-estetica .vbd-feature::before { align-items: center; border: 1px solid var(--vbd-rose); border-radius: 50%; color: var(--vbd-rose-dark); content: "✓"; display: flex; flex: 0 0 27px; font-size: 12px; height: 27px; justify-content: center; }
+
+  .vbd-estetica .vbd-testimonials { background: var(--vbd-surface); }
+  .vbd-estetica .vbd-testimonial-grid { display: grid; gap: 20px; grid-template-columns: repeat(3,1fr); }
+  .vbd-estetica .vbd-quote { background: rgba(255,255,255,.78); border: 1px solid rgba(43,34,37,.08); border-radius: 22px; padding: 32px; }
+  .vbd-estetica .vbd-quote__mark { color: var(--vbd-rose); font-family: var(--vbd-serif); font-size: 64px; height: 38px; line-height: .8; }
+  .vbd-estetica .vbd-quote p { color: var(--vbd-ink); font-family: var(--vbd-serif); font-size: 22px; line-height: 1.36; margin-top: 16px; }
+  .vbd-estetica .vbd-quote__label { border-top: 1px solid var(--vbd-line); color: var(--vbd-rose-dark); display: block; font-size: 9px; font-weight: 700; letter-spacing: .15em; margin-top: 28px; padding-top: 18px; text-transform: uppercase; }
+
+  .vbd-estetica .vbd-authority { background: var(--vbd-white); border-bottom: 1px solid var(--vbd-line); border-top: 1px solid var(--vbd-line); padding: 36px 0; }
+  .vbd-estetica .vbd-authority__grid { display: grid; grid-template-columns: repeat(4,1fr); }
+  .vbd-estetica .vbd-authority__item { border-right: 1px solid var(--vbd-line); padding: 10px 28px; text-align: center; }
+  .vbd-estetica .vbd-authority__item:last-child { border: 0; }
+  .vbd-estetica .vbd-authority__item strong { color: var(--vbd-ink); display: block; font-family: var(--vbd-serif); font-size: 25px; font-weight: 500; line-height: 1; }
+  .vbd-estetica .vbd-authority__item span { display: block; font-size: 10px; letter-spacing: .11em; margin-top: 9px; text-transform: uppercase; }
+
+  .vbd-estetica .vbd-cta {
+    align-items: center;
+    background-color: var(--vbd-rose-dark);
+    background-position: center;
+    background-size: cover;
+    color: var(--vbd-white);
+    display: flex;
+    min-height: 650px;
+    position: relative;
+    text-align: center;
+  }
+  .vbd-estetica .vbd-cta::before { background: rgba(43,34,37,.76); content: ""; inset: 0; position: absolute; }
+  .vbd-estetica .vbd-cta__content { margin: auto; max-width: 790px; position: relative; z-index: 2; }
+  .vbd-estetica .vbd-cta .vbd-kicker { color: #efc7bd; }
+  .vbd-estetica .vbd-cta .vbd-kicker::before { display: none; }
+  .vbd-estetica .vbd-cta h2 { font-family: var(--vbd-serif); font-size: clamp(52px, 7vw, 84px); font-weight: 500; letter-spacing: -.04em; line-height: .94; margin: 24px auto; }
+  .vbd-estetica .vbd-cta p { color: rgba(255,255,255,.78); font-size: 17px; margin: 0 auto 32px; max-width: 620px; }
+  .vbd-estetica .vbd-cta__micro { display: block; font-size: 11px; letter-spacing: .055em; margin-top: 16px; opacity: .68; }
+
+  .vbd-estetica .vbd-booking { background: var(--vbd-bg); }
+  .vbd-estetica .vbd-booking__grid { display: grid; gap: 55px; grid-template-columns: .8fr 1.2fr; }
+  .vbd-estetica .vbd-steps { counter-reset: steps; }
+  .vbd-estetica .vbd-step { border-top: 1px solid var(--vbd-line); counter-increment: steps; display: grid; gap: 20px; grid-template-columns: 62px 1fr; padding: 25px 0; }
+  .vbd-estetica .vbd-step::before { align-items: center; background: var(--vbd-surface); border-radius: 50%; color: var(--vbd-rose-dark); content: "0" counter(steps); display: flex; font-family: var(--vbd-serif); font-size: 21px; height: 48px; justify-content: center; width: 48px; }
+  .vbd-estetica .vbd-step h3 { color: var(--vbd-ink); font-family: var(--vbd-serif); font-size: 25px; font-weight: 500; }
+  .vbd-estetica .vbd-step p { font-size: 13px; margin-top: 4px; }
+
+  .vbd-estetica .vbd-contact { background: var(--vbd-ink); color: rgba(255,255,255,.72); padding: 92px 0; }
+  .vbd-estetica .vbd-contact__grid { display: grid; gap: 28px; grid-template-columns: 1.05fr .95fr; }
+  .vbd-estetica .vbd-contact h2 { color: var(--vbd-white); font-family: var(--vbd-serif); font-size: clamp(42px,5vw,64px); font-weight: 500; line-height: 1; }
+  .vbd-estetica .vbd-contact__intro { max-width: 500px; }
+  .vbd-estetica .vbd-contact__intro p { margin: 22px 0 29px; }
+  .vbd-estetica .vbd-contact-card { background: rgba(255,255,255,.065); border: 1px solid rgba(255,255,255,.12); border-radius: 24px; display: grid; grid-template-columns: repeat(2,1fr); overflow: hidden; }
+  .vbd-estetica .vbd-contact-card__item { border-bottom: 1px solid rgba(255,255,255,.1); padding: 25px; }
+  .vbd-estetica .vbd-contact-card__item:nth-child(odd) { border-right: 1px solid rgba(255,255,255,.1); }
+  .vbd-estetica .vbd-contact-card__item span { display: block; font-size: 9px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+  .vbd-estetica .vbd-contact-card__item strong { color: var(--vbd-white); display: block; font-family: var(--vbd-serif); font-size: 20px; font-weight: 500; margin-top: 8px; }
+  .vbd-estetica .vbd-contact-card__item--full { border-right: 0 !important; grid-column: 1/-1; }
+
+  .vbd-estetica .vbd-footer { background: #21191b; color: rgba(255,255,255,.58); padding: 35px 0; }
+  .vbd-estetica .vbd-footer__row { align-items: center; display: flex; font-size: 11px; justify-content: space-between; }
+  .vbd-estetica .vbd-footer a { color: rgba(255,255,255,.82); }
+
+  .vbd-estetica .vbd-whatsapp {
+    align-items: center;
+    background: #247a4b;
+    border-radius: 999px;
+    bottom: 22px;
+    box-shadow: 0 14px 34px rgba(16,63,39,.27);
+    color: white;
+    display: flex;
+    font-size: 12px;
+    font-weight: 700;
+    gap: 9px;
+    min-height: 53px;
+    padding: 0 19px;
+    position: fixed;
+    right: 22px;
+    z-index: 40;
+  }
+  .vbd-estetica .vbd-whatsapp::before { align-items: center; border: 1px solid rgba(255,255,255,.5); border-radius: 50%; content: "↗"; display: flex; height: 27px; justify-content: center; width: 27px; }
+
+  .vbd-estetica .vbd-lightbox { align-items: center; background: rgba(20,14,16,.92); display: none; inset: 0; justify-content: center; padding: 24px; position: fixed; z-index: 100; }
+  .vbd-estetica .vbd-lightbox.is-open { display: flex; }
+  .vbd-estetica .vbd-lightbox img { border-radius: 18px; max-height: 88vh; max-width: min(92vw, 1000px); object-fit: contain; }
+  .vbd-estetica .vbd-lightbox__close { align-items: center; background: white; border: 0; border-radius: 50%; color: var(--vbd-ink); cursor: pointer; display: flex; font-size: 26px; height: 46px; justify-content: center; position: absolute; right: 24px; top: 24px; width: 46px; }
+
+  .vbd-estetica .vbd-reveal { opacity: 0; transform: translateY(22px); transition: opacity .65s ease, transform .65s ease; }
+  .vbd-estetica .vbd-reveal.is-visible { opacity: 1; transform: none; }
+
+  @media (max-width: 1050px) {
+    .vbd-estetica .vbd-nav { gap: 16px; }
+    .vbd-estetica .vbd-nav a:not(.vbd-btn) { display: none; }
+    .vbd-estetica .vbd-menu-toggle { display: inline-flex; }
+    .vbd-estetica .vbd-nav.is-open { align-items: stretch; background: var(--vbd-bg); box-shadow: var(--vbd-shadow); color: var(--vbd-ink); display: flex; flex-direction: column; gap: 0; left: 20px; padding: 74px 24px 25px; position: absolute; right: 20px; top: 9px; z-index: 31; }
+    .vbd-estetica .vbd-nav.is-open a:not(.vbd-btn) { border-bottom: 1px solid var(--vbd-line); display: block; font-size: 14px; padding: 14px 2px; }
+    .vbd-estetica .vbd-about__grid, .vbd-estetica .vbd-space__grid { gap: 55px; }
+    .vbd-estetica .vbd-service-grid { grid-template-columns: repeat(2,1fr); }
+  }
+
+  @media (max-width: 767px) {
+    .vbd-estetica .vbd-container { width: min(100% - 34px, 620px); }
+    .vbd-estetica .vbd-header { padding: 13px 0; }
+    .vbd-estetica .vbd-brand__mark { height: 38px; width: 38px; }
+    .vbd-estetica .vbd-brand__text strong { font-size: 17px; }
+    .vbd-estetica .vbd-brand__text span { font-size: 7px; }
+    .vbd-estetica .vbd-nav > .vbd-btn { display: none; }
+    .vbd-estetica .vbd-nav.is-open > .vbd-btn { display: inline-flex; margin-top: 18px; }
+    .vbd-estetica .vbd-hero { min-height: 92svh; padding: 145px 0 64px; }
+    .vbd-estetica .vbd-hero::before { background: linear-gradient(0deg, rgba(25,17,20,.91) 0%, rgba(25,17,20,.64) 64%, rgba(25,17,20,.28) 100%); }
+    .vbd-estetica .vbd-hero h1 { font-size: clamp(57px, 18vw, 77px); line-height: .88; }
+    .vbd-estetica .vbd-hero__actions { display: grid; }
+    .vbd-estetica .vbd-btn { width: 100%; }
+    .vbd-estetica .vbd-section { padding: 78px 0; }
+    .vbd-estetica .vbd-title { font-size: 47px; }
+    .vbd-estetica .vbd-section-head { align-items: start; flex-direction: column; margin-bottom: 38px; }
+    .vbd-estetica .vbd-about__grid, .vbd-estetica .vbd-space__grid, .vbd-estetica .vbd-booking__grid, .vbd-estetica .vbd-contact__grid { grid-template-columns: 1fr; }
+    .vbd-estetica .vbd-about__grid { gap: 45px; }
+    .vbd-estetica .vbd-about__visual { min-height: 495px; }
+    .vbd-estetica .vbd-about__main { height: 440px; width: 84%; }
+    .vbd-estetica .vbd-about__detail { height: 210px; width: 48%; }
+    .vbd-estetica .vbd-about__seal { height: 92px; right: 6%; top: 28px; width: 92px; }
+    .vbd-estetica .vbd-trust-row { gap: 10px; }
+    .vbd-estetica .vbd-trust-row strong { font-size: 18px; }
+    .vbd-estetica .vbd-service-grid, .vbd-estetica .vbd-testimonial-grid { grid-template-columns: 1fr; }
+    .vbd-estetica .vbd-service-card p { min-height: 0; }
+    .vbd-estetica .vbd-gallery { gap: 10px; grid-auto-rows: 180px; grid-template-columns: repeat(2,1fr); }
+    .vbd-estetica .vbd-gallery__item, .vbd-estetica .vbd-gallery__item:nth-child(n) { grid-column: span 1; }
+    .vbd-estetica .vbd-gallery__item:nth-child(1), .vbd-estetica .vbd-gallery__item:nth-child(4) { grid-row: span 2; }
+    .vbd-estetica .vbd-results__cta { align-items: stretch; flex-direction: column; gap: 23px; }
+    .vbd-estetica .vbd-space__image { min-height: 430px; }
+    .vbd-estetica .vbd-authority__grid { grid-template-columns: repeat(2,1fr); }
+    .vbd-estetica .vbd-authority__item { border-bottom: 1px solid var(--vbd-line); padding: 20px 10px; }
+    .vbd-estetica .vbd-authority__item:nth-child(2) { border-right: 0; }
+    .vbd-estetica .vbd-cta { min-height: 600px; }
+    .vbd-estetica .vbd-contact-card { grid-template-columns: 1fr; }
+    .vbd-estetica .vbd-contact-card__item { border-right: 0 !important; }
+    .vbd-estetica .vbd-contact-card__item--full { grid-column: auto; }
+    .vbd-estetica .vbd-footer__row { align-items: flex-start; flex-direction: column; gap: 10px; }
+    .vbd-estetica .vbd-whatsapp { bottom: 14px; font-size: 0; height: 55px; padding: 0; right: 14px; width: 55px; }
+    .vbd-estetica .vbd-whatsapp::before { border: 0; font-size: 18px; }
+  }
+
+  @media (max-width: 390px) {
+    .vbd-estetica .vbd-gallery { grid-template-columns: 1fr; }
+    .vbd-estetica .vbd-gallery__item:nth-child(n) { grid-row: auto; }
+    .vbd-estetica .vbd-feature-list { grid-template-columns: 1fr; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vbd-estetica *, .vbd-estetica *::before, .vbd-estetica *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    .vbd-estetica .vbd-reveal { opacity: 1; transform: none; }
+    .vbd-estetica .vbd-marquee__track { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="vbd-estetica" id="vbd-estetica-inicio">
+  <header class="vbd-header" data-header>
+    <div class="vbd-container vbd-header__row">
+      <a class="vbd-brand" href="#inicio" aria-label="Essenza Estética — página inicial">
+        <span class="vbd-brand__mark">ES</span>
+        <span class="vbd-brand__text"><strong data-brand-short>ESSENZA</strong><span>Estética & Bem-estar</span></span>
+      </a>
+      <button class="vbd-menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" data-menu-toggle><span></span></button>
+      <nav class="vbd-nav" aria-label="Menu principal" data-menu>
+        <a href="#sobre">Sobre</a>
+        <a href="#tratamentos">Tratamentos</a>
+        <a href="#resultados">Resultados</a>
+        <a href="#espaco">O espaço</a>
+        <a href="#depoimentos">Depoimentos</a>
+        <a data-services-link href="servicos/">Valores</a>
+        <a class="vbd-btn vbd-btn--primary" data-whatsapp href="#">Agendar <span class="vbd-btn__arrow">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="vbd-hero" id="inicio" data-bg="hero">
+      <div class="vbd-container">
+        <div class="vbd-hero__content vbd-reveal">
+          <span class="vbd-kicker"><span data-brand-name>Essenza Estética</span> — Beleza & Autocuidado</span>
+          <h1>Sua beleza, <em>cuidada em cada detalhe</em></h1>
+          <p class="vbd-hero__lead">Tratamentos faciais e corporais personalizados para valorizar sua beleza natural e transformar seu momento de cuidado.</p>
+          <div class="vbd-hero__actions">
+            <a class="vbd-btn vbd-btn--primary" data-whatsapp href="#">Agendar pelo WhatsApp <span class="vbd-btn__arrow">↗</span></a>
+            <a class="vbd-btn vbd-btn--line" href="#tratamentos">Conhecer os tratamentos</a>
+          </div>
+          <div class="vbd-hero__proof">Atendimento com hora marcada • <span data-city>São Paulo, SP</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="vbd-marquee" aria-label="Especialidades">
+      <div class="vbd-marquee__track">
+        <span>Limpeza de Pele ✦ Peeling ✦ Drenagem Linfática ✦ Massagem Modeladora ✦ Rejuvenescimento ✦ Design de Sobrancelhas ✦ Depilação ✦ </span>
+        <span aria-hidden="true">Limpeza de Pele ✦ Peeling ✦ Drenagem Linfática ✦ Massagem Modeladora ✦ Rejuvenescimento ✦ Design de Sobrancelhas ✦ Depilação ✦ </span>
+      </div>
+    </div>
+
+    <section class="vbd-section vbd-about" id="sobre">
+      <div class="vbd-container vbd-about__grid">
+        <div class="vbd-about__visual vbd-reveal">
+          <img class="vbd-about__main" data-img="sobre" width="900" height="1125" alt="Profissional da Essenza Estética">
+          <img class="vbd-about__detail" data-img="facial" width="700" height="875" loading="lazy" alt="Atendimento facial personalizado">
+          <span class="vbd-about__seal"><strong>01</strong>cuidado por vez</span>
+        </div>
+        <div class="vbd-about__content vbd-reveal">
+          <span class="vbd-kicker">Sobre nós</span>
+          <h2 class="vbd-title">Cuidado que começa na escuta e aparece no resultado</h2>
+          <p class="vbd-copy">Na Essenza, cada atendimento é pensado de forma individual. Antes de qualquer procedimento, entendemos suas necessidades para indicar o cuidado mais adequado para sua pele, seu corpo e sua rotina.</p>
+          <p class="vbd-copy">Trabalhamos com protocolos personalizados, produtos selecionados e atenção a cada detalhe para oferecer uma experiência segura, acolhedora e que valoriza sua beleza natural.</p>
+          <div class="vbd-signature">Com carinho, <span data-professional>equipe Essenza</span></div>
+          <div class="vbd-trust-row">
+            <div><strong>Só para você</strong><span>Protocolos personalizados</span></div>
+            <div><strong>Com calma</strong><span>Atendimento com hora marcada</span></div>
+            <div><strong>Com cuidado</strong><span>Ambiente higienizado</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="vbd-section vbd-services" id="tratamentos">
+      <div class="vbd-container">
+        <div class="vbd-section-head vbd-reveal">
+          <div class="vbd-section-head__title"><span class="vbd-kicker">Tratamentos</span><h2 class="vbd-title">Cuidados pensados para você</h2></div>
+          <p class="vbd-section-head__copy">Protocolos personalizados e uma experiência preparada para você se sentir bem do início ao fim.</p>
+        </div>
+        <div class="vbd-service-grid">
+          <article class="vbd-service-card vbd-reveal">
+            <div class="vbd-service-card__image"><img data-img="facial" width="800" height="680" loading="lazy" alt="Limpeza de pele"></div><span class="vbd-service-card__tag">Facial</span>
+            <div class="vbd-service-card__body"><h3>Limpeza de Pele</h3><p>Higienização profunda e cuidado personalizado conforme a necessidade da sua pele.</p><div class="vbd-service-card__foot"><span class="vbd-service-card__price">a partir de R$ 129</span><a class="vbd-text-link" data-services-link href="servicos/">Detalhes →</a></div></div>
+          </article>
+          <article class="vbd-service-card vbd-reveal">
+            <div class="vbd-service-card__image"><img data-img="rejuvenescimento" width="800" height="680" loading="lazy" alt="Revitalização facial"></div><span class="vbd-service-card__tag">Facial</span>
+            <div class="vbd-service-card__body"><h3>Revitalização Facial</h3><p>Protocolo para devolver luminosidade, viço e uma aparência descansada à pele.</p><div class="vbd-service-card__foot"><span class="vbd-service-card__price">a partir de R$ 149</span><a class="vbd-text-link" data-services-link href="servicos/">Detalhes →</a></div></div>
+          </article>
+          <article class="vbd-service-card vbd-reveal">
+            <div class="vbd-service-card__image"><img data-img="facial" width="800" height="680" loading="lazy" alt="Peeling facial"></div><span class="vbd-service-card__tag">Renovação</span>
+            <div class="vbd-service-card__body"><h3>Peeling</h3><p>Renovação delicada para melhorar textura, uniformidade e luminosidade.</p><div class="vbd-service-card__foot"><span class="vbd-service-card__price">a partir de R$ 179</span><a class="vbd-text-link" data-services-link href="servicos/">Detalhes →</a></div></div>
+          </article>
+          <article class="vbd-service-card vbd-reveal">
+            <div class="vbd-service-card__image"><img data-img="corpo" width="800" height="680" loading="lazy" alt="Drenagem linfática"></div><span class="vbd-service-card__tag">Corporal</span>
+            <div class="vbd-service-card__body"><h3>Drenagem Linfática</h3><p>Movimentos suaves para promover leveza, relaxamento e bem-estar corporal.</p><div class="vbd-service-card__foot"><span class="vbd-service-card__price">a partir de R$ 99</span><a class="vbd-text-link" data-services-link href="servicos/">Detalhes →</a></div></div>
+          </article>
+          <article class="vbd-service-card vbd-reveal">
+            <div class="vbd-service-card__image"><img data-img="corpo" width="800" height="680" loading="lazy" alt="Massagem modeladora"></div><span class="vbd-service-card__tag">Corporal</span>
+            <div class="vbd-service-card__body"><h3>Massagem Modeladora</h3><p>Técnica manual intensa e personalizada para o contorno corporal.</p><div class="vbd-service-card__foot"><span class="vbd-service-card__price">a partir de R$ 119</span><a class="vbd-text-link" data-services-link href="servicos/">Detalhes →</a></div></div>
+          </article>
+          <article class="vbd-service-card vbd-reveal">
+            <div class="vbd-service-card__image"><img data-img="sobrancelha" width="800" height="680" loading="lazy" alt="Design de sobrancelhas"></div><span class="vbd-service-card__tag">Olhar</span>
+            <div class="vbd-service-card__body"><h3>Design de Sobrancelhas</h3><p>Mapeamento que respeita seus traços para um resultado leve e harmonioso.</p><div class="vbd-service-card__foot"><span class="vbd-service-card__price">a partir de R$ 45</span><a class="vbd-text-link" data-services-link href="servicos/">Detalhes →</a></div></div>
+          </article>
+        </div>
+        <div class="vbd-services__cta"><a class="vbd-btn vbd-btn--primary" data-services-link href="servicos/">Ver todos os serviços e valores <span class="vbd-btn__arrow">→</span></a></div>
+      </div>
+    </section>
+
+    <section class="vbd-section vbd-results" id="resultados">
+      <div class="vbd-container">
+        <div class="vbd-section-head vbd-reveal">
+          <div class="vbd-section-head__title"><span class="vbd-kicker">Resultados & bastidores</span><h2 class="vbd-title">Beleza real. Cuidado visível.</h2></div>
+          <p class="vbd-section-head__copy">Cada imagem representa uma experiência de cuidado, confiança e atenção aos detalhes.</p>
+        </div>
+        <div class="vbd-gallery">
+          <button class="vbd-gallery__item" type="button" data-lightbox="rejuvenescimento" aria-label="Ampliar resultado de revitalização facial"><img data-img="rejuvenescimento" width="900" height="900" loading="lazy" alt="Resultado de revitalização facial"></button>
+          <button class="vbd-gallery__item" type="button" data-lightbox="facial" aria-label="Ampliar cuidado facial"><img data-img="facial" width="700" height="900" loading="lazy" alt="Cuidado facial Essenza"></button>
+          <button class="vbd-gallery__item" type="button" data-lightbox="sobrancelha" aria-label="Ampliar design de sobrancelhas"><img data-img="sobrancelha" width="800" height="900" loading="lazy" alt="Design de sobrancelhas natural"></button>
+          <button class="vbd-gallery__item" type="button" data-lightbox="corpo" aria-label="Ampliar massagem corporal"><img data-img="corpo" width="700" height="900" loading="lazy" alt="Massagem corporal personalizada"></button>
+          <button class="vbd-gallery__item" type="button" data-lightbox="espaco" aria-label="Ampliar espaço Essenza"><img data-img="espaco" width="900" height="900" loading="lazy" alt="Ambiente da Essenza Estética"></button>
+          <button class="vbd-gallery__item" type="button" data-lightbox="sobre" aria-label="Ampliar equipe Essenza"><img data-img="sobre" width="800" height="900" loading="lazy" alt="Profissional Essenza Estética"></button>
+        </div>
+        <div class="vbd-results__cta"><span>Toque nas imagens para ampliar</span><a class="vbd-btn vbd-btn--line" data-instagram href="#">Ver mais no Instagram <span class="vbd-btn__arrow">↗</span></a></div>
+      </div>
+    </section>
+
+    <section class="vbd-section vbd-space" id="espaco">
+      <div class="vbd-container vbd-space__grid">
+        <img class="vbd-space__image vbd-reveal" data-img="espaco" width="1100" height="1200" loading="lazy" alt="Sala de atendimento Essenza Estética">
+        <div class="vbd-space__content vbd-reveal">
+          <span class="vbd-kicker">Nosso espaço</span><h2 class="vbd-title">Um ambiente preparado para o seu momento</h2>
+          <p class="vbd-copy">Conforto, higiene e tranquilidade em cada detalhe para que você aproveite sua experiência do começo ao fim.</p>
+          <div class="vbd-feature-list">
+            <div class="vbd-feature">Hora marcada</div><div class="vbd-feature">Ambiente climatizado</div><div class="vbd-feature">Materiais higienizados</div><div class="vbd-feature">Protocolos personalizados</div><div class="vbd-feature">Pix e cartão</div><div class="vbd-feature">Fácil localização</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="vbd-section vbd-testimonials" id="depoimentos">
+      <div class="vbd-container">
+        <div class="vbd-section-head vbd-reveal"><div class="vbd-section-head__title"><span class="vbd-kicker">Depoimentos</span><h2 class="vbd-title">Quem vive a experiência, recomenda</h2></div><p class="vbd-section-head__copy">Na versão personalizada, esta seção recebe avaliações reais das suas clientes.</p></div>
+        <div class="vbd-testimonial-grid">
+          <article class="vbd-quote vbd-reveal"><div class="vbd-quote__mark">“</div><p>Aqui entra um relato real sobre a atenção recebida, o ambiente e a experiência com o procedimento.</p><span class="vbd-quote__label">Espaço para depoimento real • Serviço realizado</span></article>
+          <article class="vbd-quote vbd-reveal"><div class="vbd-quote__mark">“</div><p>Use uma avaliação curta que ajude novas clientes a se sentirem seguras para dar o próximo passo.</p><span class="vbd-quote__label">Espaço para depoimento real • Serviço realizado</span></article>
+          <article class="vbd-quote vbd-reveal"><div class="vbd-quote__mark">“</div><p>Resultados, acolhimento e confiança ganham força quando são contados por quem já viveu a experiência.</p><span class="vbd-quote__label">Espaço para depoimento real • Serviço realizado</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="vbd-authority" aria-label="Diferenciais">
+      <div class="vbd-container vbd-authority__grid">
+        <div class="vbd-authority__item"><strong>Individual</strong><span>Avaliação e protocolo</span></div><div class="vbd-authority__item"><strong>Profissional</strong><span>Produtos selecionados</span></div><div class="vbd-authority__item"><strong>Acolhedor</strong><span>Experiência completa</span></div><div class="vbd-authority__item"><strong>Com hora</strong><span>Atendimento organizado</span></div>
+      </div>
+    </section>
+
+    <section class="vbd-cta" data-bg="cta">
+      <div class="vbd-container"><div class="vbd-cta__content vbd-reveal"><span class="vbd-kicker">Agende seu momento</span><h2>Seu autocuidado começa aqui</h2><p>Fale conosco, conte o que você procura e receba uma orientação para escolher o tratamento ideal.</p><a class="vbd-btn vbd-btn--light" data-whatsapp href="#">Conversar pelo WhatsApp <span class="vbd-btn__arrow">↗</span></a><span class="vbd-cta__micro">Atendimento com hora marcada • Retorno em horário comercial</span></div></div>
+    </section>
+
+    <section class="vbd-section vbd-booking" id="agendamento">
+      <div class="vbd-container vbd-booking__grid">
+        <div class="vbd-reveal"><span class="vbd-kicker">Como funciona</span><h2 class="vbd-title">Agendar é simples</h2><p class="vbd-copy" style="margin-top:24px">Você recebe orientação antes de escolher e confirma tudo pelo WhatsApp.</p></div>
+        <div class="vbd-steps vbd-reveal">
+          <article class="vbd-step"><div><h3>Conte o que você procura</h3><p>Envie uma mensagem e compartilhe seu objetivo ou procedimento de interesse.</p></div></article>
+          <article class="vbd-step"><div><h3>Receba uma orientação</h3><p>Entendemos sua necessidade e indicamos a melhor opção de cuidado.</p></div></article>
+          <article class="vbd-step"><div><h3>Escolha seu horário</h3><p>Confira a disponibilidade e receba as orientações para confirmar o atendimento.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="vbd-contact" id="contato">
+      <div class="vbd-container vbd-contact__grid">
+        <div class="vbd-contact__intro vbd-reveal"><span class="vbd-kicker" style="color:#efc7bd">Contato</span><h2>Vamos cuidar de você?</h2><p>Entre em contato para conhecer os tratamentos, tirar dúvidas e consultar horários disponíveis.</p><a class="vbd-btn vbd-btn--primary" data-whatsapp href="#">Falar pelo WhatsApp <span class="vbd-btn__arrow">↗</span></a></div>
+        <div class="vbd-contact-card vbd-reveal">
+          <div class="vbd-contact-card__item"><span>Atendimento</span><strong data-days>Segunda a sábado</strong></div><div class="vbd-contact-card__item"><span>Horário</span><strong data-hours>9h às 19h</strong></div><div class="vbd-contact-card__item"><span>Localização</span><strong data-city>São Paulo, SP</strong></div><div class="vbd-contact-card__item"><span>Contato</span><strong>WhatsApp</strong></div><a class="vbd-contact-card__item vbd-contact-card__item--full" data-maps href="#"><span>Como chegar</span><strong>Abrir localização no Google Maps ↗</strong></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="vbd-footer"><div class="vbd-container vbd-footer__row"><span>© <span data-year></span> <span data-brand-name>Essenza Estética</span> • Site demonstrativo</span><span>Site Portfólio por <a data-sales-whatsapp href="#">Vitrine Beleza Digital</a></span></div></footer>
+  <a class="vbd-whatsapp" data-whatsapp href="#" aria-label="Conversar pelo WhatsApp">WhatsApp</a>
+  <div class="vbd-lightbox" role="dialog" aria-modal="true" aria-label="Imagem ampliada" data-lightbox-modal><button class="vbd-lightbox__close" type="button" aria-label="Fechar imagem" data-lightbox-close>×</button><img data-lightbox-image alt="Imagem ampliada"></div>
+</div>
+
+<script>
+(function () {
+  const root = document.getElementById('vbd-estetica-inicio');
+  if (!root) return;
+
+  /* ================================================================
+     CONFIGURAÇÃO RÁPIDA — ALTERE SOMENTE ESTE BLOCO
+     1) As 6 imagens ficam em assets/images.
+     2) Para trocar uma imagem, mantenha o mesmo nome ou altere images.
+     3) Troque marca, contatos e links neste bloco.
+     ================================================================ */
+  const CONFIG = {
+    brandName: 'Essenza Estética',
+    brandShort: 'ESSENZA',
+    professionalName: 'equipe Essenza',
+    city: 'São Paulo, SP',
+    serviceDays: 'Segunda a sábado',
+    serviceHours: '9h às 19h',
+    whatsapp: '5511965125105',
+    whatsappMessage: 'Olá! Vi a demonstração Essenza Estética e quero saber como ficaria meu Site Portfólio.',
+    imageBase: 'assets/images/',
+    servicesUrl: 'servicos/',
+    instagramUrl: 'https://www.instagram.com/',
+    mapsUrl: 'https://maps.google.com/',
+    colors: { bg:'#fcf4f1', surface:'#f7eae6', rose:'#b96f7c', roseDark:'#8e4f5b', ink:'#2b2225' },
+    images: {
+      hero: 'essenza-hero.webp',
+      sobre: 'essenza-sobre.webp',
+      espaco: 'essenza-espaco.webp',
+      facial: 'essenza-facial.webp',
+      corpo: 'essenza-corpo.webp',
+      sobrancelha: 'essenza-sobrancelha.webp',
+      rejuvenescimento: 'essenza-facial.webp'
+    }
+  };
+
+  const imageUrl = key => CONFIG.imageBase.replace(/\/$/, '') + '/' + CONFIG.images[key];
+  const waUrl = 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(CONFIG.whatsappMessage);
+
+  root.style.setProperty('--vbd-bg', CONFIG.colors.bg); root.style.setProperty('--vbd-surface', CONFIG.colors.surface); root.style.setProperty('--vbd-rose', CONFIG.colors.rose); root.style.setProperty('--vbd-rose-dark', CONFIG.colors.roseDark); root.style.setProperty('--vbd-ink', CONFIG.colors.ink);
+  root.querySelectorAll('[data-brand-name]').forEach(el => { el.textContent = CONFIG.brandName; });
+  root.querySelectorAll('[data-brand-short]').forEach(el => { el.textContent = CONFIG.brandShort; });
+  root.querySelectorAll('[data-professional]').forEach(el => { el.textContent = CONFIG.professionalName; });
+  root.querySelectorAll('[data-city]').forEach(el => { el.textContent = CONFIG.city; });
+  root.querySelectorAll('[data-days]').forEach(el => { el.textContent = CONFIG.serviceDays; });
+  root.querySelectorAll('[data-hours]').forEach(el => { el.textContent = CONFIG.serviceHours; });
+
+  root.querySelectorAll('[data-img]').forEach(img => { img.src = imageUrl(img.dataset.img); });
+  root.querySelectorAll('[data-bg]').forEach(el => {
+    const key = el.dataset.bg === 'cta' ? 'espaco' : el.dataset.bg;
+    el.style.backgroundImage = 'url("' + imageUrl(key) + '")';
+  });
+  root.querySelectorAll('[data-whatsapp], [data-sales-whatsapp]').forEach(a => { a.href = waUrl; a.target = '_blank'; a.rel = 'noopener noreferrer'; });
+  root.querySelectorAll('[data-services-link]').forEach(a => { a.href = CONFIG.servicesUrl; });
+  root.querySelectorAll('[data-instagram]').forEach(a => { a.href = CONFIG.instagramUrl; a.target = '_blank'; a.rel = 'noopener noreferrer'; });
+  root.querySelectorAll('[data-maps]').forEach(a => { a.href = CONFIG.mapsUrl; a.target = '_blank'; a.rel = 'noopener noreferrer'; });
+  root.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Date().getFullYear(); });
+
+  const header = root.querySelector('[data-header]');
+  const onScroll = () => header.classList.toggle('is-fixed', window.scrollY > 48);
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  const toggle = root.querySelector('[data-menu-toggle]');
+  const menu = root.querySelector('[data-menu]');
+  toggle.addEventListener('click', () => {
+    const open = !menu.classList.contains('is-open');
+    menu.classList.toggle('is-open', open); toggle.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', String(open)); toggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+  });
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { menu.classList.remove('is-open'); toggle.classList.remove('is-open'); toggle.setAttribute('aria-expanded','false'); }));
+
+  root.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+    const target = root.querySelector(a.getAttribute('href'));
+    if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  }));
+
+  const modal = root.querySelector('[data-lightbox-modal]');
+  const modalImg = root.querySelector('[data-lightbox-image]');
+  const closeModal = () => { modal.classList.remove('is-open'); document.body.style.overflow = ''; };
+  root.querySelectorAll('[data-lightbox]').forEach(btn => btn.addEventListener('click', () => { modalImg.src = imageUrl(btn.dataset.lightbox); modal.classList.add('is-open'); document.body.style.overflow = 'hidden'; root.querySelector('[data-lightbox-close]').focus(); }));
+  root.querySelector('[data-lightbox-close]').addEventListener('click', closeModal);
+  modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('is-open')) closeModal(); });
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced || !('IntersectionObserver' in window)) root.querySelectorAll('.vbd-reveal').forEach(el => el.classList.add('is-visible'));
+  else {
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); } }), { threshold: .12 });
+    root.querySelectorAll('.vbd-reveal').forEach(el => observer.observe(el));
+  }
+})();
+</script>
+</body>
+</html>
